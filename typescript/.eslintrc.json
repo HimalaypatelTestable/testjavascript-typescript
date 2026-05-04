@@ -1,0 +1,26 @@
+{
+  "root": true,
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+  },
+  "plugins": ["sonarjs", "security"],
+  "extends": [
+    "plugin:sonarjs/recommended",
+    "plugin:security/recommended-legacy"
+  ],
+  "rules": {
+    "sonarjs/cognitive-complexity": ["error", 15],
+    "sonarjs/no-duplicate-string": ["warn", { "threshold": 3 }],
+    "sonarjs/no-identical-functions": "warn",
+    "sonarjs/no-nested-template-literals": "warn",
+    "security/detect-eval-with-expression": "error",
+    "security/detect-non-literal-regexp": "error",
+    "security/detect-unsafe-regex": "error",
+    "security/detect-object-injection": "warn",
+    "security/detect-child-process": "warn",
+    "security/detect-non-literal-fs-filename": "warn"
+  },
+  "ignorePatterns": ["node_modules", "dist", ".stryker-tmp", "coverage", "*.config.ts"]
+}

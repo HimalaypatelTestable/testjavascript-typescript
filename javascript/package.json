@@ -1,0 +1,53 @@
+{
+  "name": "whitebox-js-fixture-full",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-coverage JavaScript fixture exercising every whitebox metric the wb-cpu-worker runs (lizard, eslint core, sonarjs, security, jscpd, npm-audit, osv-scanner, madge, dependency-cruiser, nyc-mocha, stryker, npm-outdated, libyear, npm-ls, cyclonedx-npm, license-checker).",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "mocha --recursive test",
+    "coverage": "nyc --reporter=json-summary --reporter=lcov --reporter=cobertura --report-dir=reports/coverage mocha --recursive test",
+    "mutation": "stryker run",
+    "duplicates": "jscpd --output reports/jscpd --reporters json src",
+    "audit": "npm audit --json > reports/npm-audit/npm-audit.json || true",
+    "ls": "npm ls --all --json --long > reports/npm-ls/npm-ls.json || true",
+    "sbom": "cyclonedx-npm --output-format JSON --output-file reports/cyclonedx/bom.json --ignore-npm-errors",
+    "licenses": "license-checker --json --excludePrivatePackages --out reports/licenses/licenses.json",
+    "osv": "osv-scanner --format json --output reports/osv/osv.json --lockfile package-lock.json || true",
+    "outdated": "npm outdated --json --long --all > reports/npm-outdated/npm-outdated.json || true",
+    "libyear": "libyear --json > reports/libyear/libyear.json",
+    "lint": "eslint --no-eslintrc --config /opt/tools/whitebox/javascript/eslint.config.js --resolve-plugins-relative-to /opt/tools/whitebox/javascript 'src/**/*.js'",
+    "graph": "madge --json --extensions js,mjs,cjs src > reports/madge/madge-graph.json",
+    "graph-circular": "madge --circular --json --extensions js,mjs,cjs src > reports/madge/madge-circular.json",
+    "graph-orphans": "madge --orphans --json --extensions js,mjs,cjs src > reports/madge/madge-orphans.json",
+    "depcruise": "depcruise --output-type json --config .dependency-cruiser.cjs src > reports/dep-cruiser/depcruise.json",
+    "lizard": "lizard --languages javascript --xml src > reports/lizard/lizard.xml"
+  },
+  "dependencies": {
+    "lodash": "4.17.20",
+    "minimist": "1.2.5",
+    "axios": "0.21.0"
+  },
+  "devDependencies": {
+    "mocha": "10.8.2",
+    "nyc": "17.1.0",
+    "eslint": "8.47.0",
+    "eslint-plugin-sonarjs": "0.25.1",
+    "eslint-plugin-security": "3.0.1",
+    "jscpd": "4.0.5",
+    "madge": "8.0.0",
+    "dependency-cruiser": "17.3.10",
+    "@cyclonedx/cyclonedx-npm": "2.0.0",
+    "license-checker": "25.0.1",
+    "libyear": "0.9.3",
+    "@stryker-mutator/core": "9.6.0",
+    "@stryker-mutator/mocha-runner": "9.6.0"
+  },
+  "nyc": {
+    "all": true,
+    "include": ["src/**/*.js"],
+    "exclude": ["test/**", "reports/**", "coverage/**"],
+    "reporter": ["json-summary", "lcov", "cobertura"],
+    "report-dir": "reports/coverage"
+  }
+}
